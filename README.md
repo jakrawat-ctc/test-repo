@@ -1,123 +1,119 @@
 # PostgreSQL API with Python
 
-API สำหรับการจัดการข้อมูลใน PostgreSQL Database โดยใช้ FastAPI
+API for managing data in PostgreSQL Database using FastAPI
 
-## คุณสมบัติ
+## Features
 
-- **POST /items** - สร้างข้อมูลใหม่ (PUSH)
-- **GET /items** - ดึงข้อมูลทั้งหมด
-- **GET /items/{id}** - ดึงข้อมูลตาม ID
-- **DELETE /items/{id}** - ลบข้อมูลตาม ID
+- **POST /items** - Create new data (PUSH)
+- **GET /items** - Retrieve all data
+- **GET /items/{id}** - Retrieve data by ID
+- **DELETE /items/{id}** - Delete data by ID
 
-## การติดตั้ง
+## Installation
 
-1. **ตรวจสอบว่า Python ติดตั้งแล้ว:**
+1. **Check if Python is installed:**
 ```bash
 python --version
 ```
 
-2. ติดตั้ง dependencies:
+2. Install dependencies:
 ```bash
-# สำหรับ Windows (แนะนำ)
+# For Windows (recommended)
 python -m pip install -r requirements.txt
 
-# หรือ
+# or
 pip install -r requirements.txt
 ```
 
-**หมายเหตุ:** ถ้า `pip` ไม่ถูก recognize ให้ใช้ `python -m pip` แทน (ดู SETUP_GUIDE.md สำหรับรายละเอียดเพิ่มเติม)
+**Note:** If `pip` is not recognized, use `python -m pip` instead (see SETUP_GUIDE.md for more details)
 
-2. **ติดตั้งและตั้งค่า PostgreSQL:**
-   - ดูรายละเอียดใน `POSTGRESQL_SETUP.md`
-   - เริ่มต้น PostgreSQL service:
+2. **Install and configure PostgreSQL:**
+   - See details in `POSTGRESQL_SETUP.md`
+   - Start PostgreSQL service:
      ```powershell
      .\start-postgres.ps1
      ```
-   - หรือตรวจสอบสถานะ:
+   - or check status:
      ```powershell
      .\check-postgres.ps1
      ```
 
-3. สร้างไฟล์ `.env` และกำหนดค่า DATABASE_URL:
+3. Create `.env` file and set DATABASE_URL:
 ```
 DATABASE_URL=postgresql://username:password@localhost:5432/database_name
 ```
 
-**ตัวอย่าง:**
+**Example:**
 ```
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/mydb
 ```
 
-## การรัน
+## Running
 
-### 1. เริ่มต้น PostgreSQL Database:
+### 1. Start PostgreSQL Database:
 ```powershell
 .\start-postgres.ps1
 ```
 
-### 2. รัน API Server:
+### 2. Run API Server:
 ```bash
-# สำหรับ Windows (แนะนำ)
+# For Windows (recommended)
 python -m uvicorn main:app --reload
 
-# หรือ
+# or
 uvicorn main:app --reload
 ```
 
-API จะทำงานที่: http://localhost:8000
+API will run at: http://localhost:8000
 
-### Scripts เพิ่มเติม:
-- `.\start-postgres.ps1` - เริ่มต้น PostgreSQL service
-- `.\stop-postgres.ps1` - หยุด PostgreSQL service
-- `.\check-postgres.ps1` - ตรวจสอบสถานะ PostgreSQL
+### Additional Scripts:
+- `.\start-postgres.ps1` - Start PostgreSQL service
+- `.\stop-postgres.ps1` - Stop PostgreSQL service
+- `.\check-postgres.ps1` - Check PostgreSQL status
 
 ## API Documentation
 
-เมื่อรัน server แล้ว สามารถเข้าดู API documentation ได้ที่:
+After running the server, you can access the API documentation at:
 - Swagger UI: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 
-## ตัวอย่างการใช้งาน
+## Usage Examples
 
-### สร้างข้อมูลใหม่ (POST)
+### Create new data (POST)
 ```bash
 curl -X POST "http://localhost:8000/items" \
   -H "Content-Type: application/json" \
-  -d '{"name": "ทดสอบ", "description": "รายละเอียด"}'
+  -d '{"name": "Test", "description": "Description"}'
 ```
 
-### ดึงข้อมูลทั้งหมด (GET)
+### Retrieve all data (GET)
 ```bash
 curl "http://localhost:8000/items"
 ```
 
-### ดึงข้อมูลตาม ID (GET)
+### Retrieve data by ID (GET)
 ```bash
 curl "http://localhost:8000/items/1"
 ```
 
-### ลบข้อมูล (DELETE)
+### Delete data (DELETE)
 ```bash
 curl -X DELETE "http://localhost:8000/items/1"
 ```
 
-## โครงสร้างโปรเจกต์
+## Project Structure
 
 ```
 .
-├── main.py           # FastAPI application และ endpoints
-├── database.py       # Database configuration
-├── models.py         # SQLAlchemy models
-├── schemas.py        # Pydantic schemas
-├── main.py               # FastAPI application และ endpoints
+├── main.py               # FastAPI application and endpoints
 ├── database.py           # Database configuration
 ├── models.py             # SQLAlchemy models
 ├── schemas.py            # Pydantic schemas
 ├── requirements.txt      # Dependencies
-├── start-postgres.ps1    # Script สำหรับ start PostgreSQL
-├── stop-postgres.ps1     # Script สำหรับ stop PostgreSQL
-├── check-postgres.ps1    # Script สำหรับตรวจสอบสถานะ PostgreSQL
+├── start-postgres.ps1    # Script to start PostgreSQL
+├── stop-postgres.ps1     # Script to stop PostgreSQL
+├── check-postgres.ps1    # Script to check PostgreSQL status
 ├── README.md             # Documentation
-├── SETUP_GUIDE.md        # คู่มือการติดตั้งและแก้ไขปัญหา
-└── POSTGRESQL_SETUP.md   # คู่มือการติดตั้งและตั้งค่า PostgreSQL
+├── SETUP_GUIDE.md        # Installation and troubleshooting guide
+└── POSTGRESQL_SETUP.md   # PostgreSQL installation and setup guide
 ```
